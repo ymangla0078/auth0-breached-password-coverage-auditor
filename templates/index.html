@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Auth0 Breached Password Coverage Auditor</title>
+<style>body{font-family:Arial;max-width:900px;margin:20px auto;padding:0 16px}textarea{width:100%;height:220px}pre{background:#111;color:#eee;padding:12px;overflow:auto} .note{background:#fff3cd;padding:10px;border-radius:6px}</style>
+</head>
+<body>
+<h1>Auth0 Breached Password Coverage Auditor (MVP)</h1>
+<p class="note"><strong>Security disclaimer:</strong> This MVP is advisory-only and does not change tenant settings. Use least-privilege exports, redact sensitive data, and validate recommendations in change-control.</p>
+<h2>How to use</h2>
+<ol>
+<li>Export DB connection settings from Auth0 Management API.</li>
+<li>Paste JSON array into the box below.</li>
+<li>Click Analyze to get risk triage and findings.</li>
+</ol>
+<h2>How to get required inputs (Auth0)</h2>
+<ol>
+<li>In Auth0 Dashboard: Applications ? APIs ? Auth0 Management API.</li>
+<li>Create/authorize Machine-to-Machine app with <code>read:connections</code> scope only.</li>
+<li>Run: <code>GET /api/v2/connections?strategy=auth0&fields=id,name,strategy,options&include_fields=true</code></li>
+<li>Paste response JSON below.</li>
+</ol>
+<textarea id="json">[]</textarea><br/><button onclick="go()">Analyze</button>
+<pre id="out"></pre>
+<script>
+async function go(){
+ const fd=new FormData();fd.append('connections_json',document.getElementById('json').value);
+ const r=await fetch('/analyze',{method:'POST',body:fd});
+ document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2);
+}
+</script>
+</body></html>
